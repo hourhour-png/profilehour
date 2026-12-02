@@ -14,7 +14,7 @@
             --bg: #0f0f1a;
             --primary: #1a1b3a;
             --secondary: #2d2a5a;
-            --accent: #0f0f1a;
+            --accent:#0f0f1a ;
             --text: #fff;
             --muted: #a8a8b0;
             --sidebar-w: 280px;
@@ -152,6 +152,26 @@
         .section-title p {
             color: var(--muted);
             font-size: 1.1rem;
+        }
+
+        /* Hero profile photo */
+        .hero-photo {
+            width: 250px;
+            aspect-ratio: 1;
+            margin: 0 auto 24px;
+            padding: 5px;
+            border-radius: 20%;
+            background: linear-gradient(135deg, #e85d4c, #2d2a5a);
+            box-shadow: 0 12px 35px rgba(232, 93, 76, .35);
+        }
+
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 20%;
+            border: 4px solid var(--bg);
         }
 
         .deck-container {
@@ -521,25 +541,6 @@
             background: var(--accent);
             transform: translateY(-3px);
         }
-        /* Hero profile photo */
-.hero-photo {
-    width: 200px;
-    aspect-ratio: 1;
-    margin: 0 auto 24px;
-    padding: 5px;                 /* thickness of the gradient ring */
-    border-radius: 20%;
-    background: linear-gradient(135deg, #e85d4c, #2d2a5a);
-    box-shadow: 0 12px 35px rgba(232, 93, 76, .35);
-}
-
-.hero-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center ;  
-    border-radius: 20%;
-    border: 4px solid var(--bg);  /* gap between photo and ring */
-}
 
         /* ========== 8. RESPONSIVE ========== */
 
@@ -630,6 +631,11 @@
                 font-size: 1rem;
             }
 
+            .hero-photo {
+                width: 120px;
+                margin-bottom: 18px;
+            }
+
             .deck-container {
                 height: 360px;
             }
@@ -696,6 +702,10 @@
                 display: none;
             }
 
+            .hero-photo {
+                width: 104px;
+            }
+
             .deck {
                 --card-w: 170px;
                 --card-h: 260px;
@@ -748,7 +758,8 @@
 
             <div class="deck-container">
                 <div class="deck" id="deck">
-                    <div class="deck-card" tabindex="0" role="button">
+
+                    <div class="deck-card" tabindex="0" role="button" onclick="selectCard(this)">
                         <img src="https://i.pinimg.com/736x/17/00/7e/17007ed97ba8ac7070547322dcfb6b7b.jpg" alt=""
                             loading="lazy">
                         <div class="content">
@@ -757,7 +768,7 @@
                         </div>
                     </div>
 
-                    <div class="deck-card" tabindex="0" role="button">
+                    <div class="deck-card" tabindex="0" role="button" onclick="selectCard(this)">
                         <img src="https://i.pinimg.com/736x/17/00/7e/17007ed97ba8ac7070547322dcfb6b7b.jpg" alt=""
                             loading="lazy">
                         <div class="content">
@@ -766,7 +777,7 @@
                         </div>
                     </div>
 
-                    <div class="deck-card selected" tabindex="0" role="button">
+                    <div class="deck-card selected" tabindex="0" role="button" onclick="selectCard(this)">
                         <img src="https://i.pinimg.com/736x/17/00/7e/17007ed97ba8ac7070547322dcfb6b7b.jpg" alt=""
                             loading="lazy">
                         <div class="content">
@@ -775,7 +786,7 @@
                         </div>
                     </div>
 
-                    <div class="deck-card" tabindex="0" role="button">
+                    <div class="deck-card" tabindex="0" role="button" onclick="selectCard(this)">
                         <img src="https://i.pinimg.com/736x/17/00/7e/17007ed97ba8ac7070547322dcfb6b7b.jpg" alt=""
                             loading="lazy">
                         <div class="content">
@@ -784,7 +795,7 @@
                         </div>
                     </div>
 
-                    <div class="deck-card" tabindex="0" role="button">
+                    <div class="deck-card" tabindex="0" role="button" onclick="selectCard(this)">
                         <img src="https://i.pinimg.com/736x/17/00/7e/17007ed97ba8ac7070547322dcfb6b7b.jpg" alt=""
                             loading="lazy">
                         <div class="content">
@@ -792,6 +803,7 @@
                             <p>Let's work together!</p>
                         </div>
                     </div>
+
                 </div>
             </div>
 
@@ -892,47 +904,62 @@
     </div>
 
     <script>
-        (() => {
-            const deck = document.getElementById('deck');
-            const cards = deck.querySelectorAll('.deck-card');
+        const deck = document.getElementById('deck');
+        const cards = [...document.querySelectorAll('.deck-card')];
 
-            // Click / tap / Enter / Space: select the card and fan the deck out
-            const selectCard = (card) => {
-                cards.forEach(c => c.classList.remove('selected'));
-                card.classList.add('selected');
-                deck.classList.add('fanned');
-            };
+        // Slots around the center card: left-far, left-near, right-near, right-far
+        const SLOTS = [-2, -1, 1, 2];
 
-            cards.forEach(card => {
-                card.addEventListener('click', () => selectCard(card));
-                card.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        selectCard(card);
-                    }
+        function setSlot(card, i) {
+            card.style.setProperty('--i', i);
+            card.style.setProperty('--d', Math.abs(i));
+        }
+
+        // Called from onclick="selectCard(this)"
+        function selectCard(card) {
+            cards.forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+
+            // The clicked card moves to the center (slot 0)
+            setSlot(card, 0);
+
+            // The other cards keep their order and fill the remaining slots
+            cards
+                .filter(c => c !== card)
+                .forEach((c, k) => setSlot(c, SLOTS[k]));
+
+            deck.classList.add('fanned');
+        }
+
+        // Keyboard support: Enter / Space on a focused card
+        cards.forEach(card => {
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    selectCard(card);
+                }
+            });
+        });
+
+        // Tap outside the deck to collapse it
+        document.addEventListener('click', (e) => {
+            if (!deck.contains(e.target)) deck.classList.remove('fanned');
+        });
+
+        // Highlight the nav item of the section in view
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('main[id], section[id]');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                navItems.forEach(item => {
+                    item.classList.toggle('active', item.getAttribute('href') === '#' + entry.target.id);
                 });
             });
+        }, { rootMargin: '-45% 0px -50% 0px' });
 
-            // Tap outside the deck to collapse it again
-            document.addEventListener('click', (e) => {
-                if (!deck.contains(e.target)) deck.classList.remove('fanned');
-            });
-
-            // Highlight the nav item of the section currently in view
-            const navItems = document.querySelectorAll('.nav-item');
-            const sections = document.querySelectorAll('main[id], section[id]');
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (!entry.isIntersecting) return;
-                    navItems.forEach(item => {
-                        item.classList.toggle('active', item.getAttribute('href') === '#' + entry.target.id);
-                    });
-                });
-            }, { rootMargin: '-45% 0px -50% 0px' });
-
-            sections.forEach(s => observer.observe(s));
-        })();
+        sections.forEach(s => observer.observe(s));
     </script>
 </body>
 
