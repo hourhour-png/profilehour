@@ -1,53 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sun Hour | Portfolio</title>
-    <link rel="icon" href="./hour12.jpg">
-    
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Font Awesome Icons -->
+    <link rel="icon" href="hour2.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    
+
     <style>
+        /* ========== 1. VARIABLES & RESET ========== */
         :root {
-            --primary: #1f1b3a;
-            --secondary: #1f1b3a;
-            --accent: #2d2a5a;
-            --text: #a0a0b0;
-            --white: #ffffff;
-            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --bg: #0f0f1a;
+            --primary: #1a1b3a;
+            --secondary: #2d2a5a;
+            --accent: #0f0f1a;
+            --text: #fff;
+            --muted: #a8a8b0;
+            --sidebar-w: 280px;
         }
 
-        * {
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: var(--secondary);
-            color: var(--text);
-            min-height: 100vh;
-            display: flex;
+        html {
+            scroll-behavior: smooth;
         }
 
-        /* ========== SIDEBAR ========== */
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        section[id] {
+            scroll-margin-top: 70px;
+        }
+
+        /* ========== 2. SIDEBAR (desktop) ========== */
         .sidebar {
-            background: linear-gradient(180deg, #1f1b3a, #2d2a5a);
-            width: 280px;
-            padding: 30px 20px;
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: var(--sidebar-w);
+            z-index: 1000;
             display: flex;
             flex-direction: column;
-            position: fixed;
-            height: 100vh;
-            left: 0;
-            top: 0;
-            z-index: 1000;
+            padding: 40px 0;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
         }
 
         .profile-header {
@@ -58,23 +73,21 @@
         .avatar {
             width: 90px;
             height: 90px;
-            border: 3px solid rgba(255, 255, 255, 0.4);
+            margin: 0 auto 15px;
             border-radius: 50%;
             object-fit: cover;
-            margin-bottom: 15px;
-            background: var(--white);
+            background: #fff;
+            border: 3px solid rgba(255, 255, 255, .2);
         }
 
         .profile-header h2 {
-            font-size: 1.25rem;
+            font-size: 1.4rem;
             font-weight: 600;
             margin-bottom: 4px;
-            color: white;
         }
 
         .profile-header p {
-            font-size: 0.85rem;
-            opacity: 0.85;
+            font-size: .9rem;
             color: #ccc;
         }
 
@@ -82,6 +95,7 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
+            padding: 0 20px;
         }
 
         .nav-item {
@@ -89,234 +103,315 @@
             align-items: center;
             gap: 12px;
             padding: 12px 16px;
-            color: rgba(255, 255, 255, 0.75);
-            text-decoration: none;
             border-radius: 10px;
-            font-size: 0.95rem;
-            transition: all 0.25s ease;
+            color: rgba(255, 255, 255, .75);
+            text-decoration: none;
+            font-weight: 500;
+            transition: background .25s, color .25s;
         }
 
-        .nav-item:hover {
-            background: rgba(255, 255, 255, 0.12);
-            color: var(--white);
-        }
-
+        .nav-item:hover,
         .nav-item.active {
-            background: rgba(255, 255, 255, 0.18);
-            color: var(--white);
-            font-weight: 600;
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
         }
 
         .nav-item i {
             width: 20px;
             text-align: center;
+            font-size: 1.1rem;
         }
 
-        /* ========== MAIN CONTENT ========== */
-        .main-content {
-            margin-left: 280px;
-            flex: 1;
-            min-height: 100vh;
+        /* ========== 3. PAGE WRAPPER ========== */
+        .page {
+            margin-left: var(--sidebar-w);
         }
 
-        /* ========== HERO ========== */
+        /* ========== 4. HERO + CARD DECK ========== */
         .hero {
             min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h1 {
+            font-size: clamp(2rem, 6vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--muted);
+            font-size: 1.1rem;
+        }
+
+        .deck-container {
+            width: 100%;
+            max-width: 900px;
+            height: 480px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1200px;
+        }
+
+        .deck {
+            --card-w: 280px;
+            --card-h: 400px;
+            --gap: 110px;
+            /* distance between cards when fanned */
+            position: relative;
+            width: var(--card-w);
+            height: var(--card-h);
+            transform-style: preserve-3d;
+        }
+
+        /* Each card gets --i (position -2..2) and --d (distance from center 0..2) */
+        .deck-card {
+            --i: 0;
+            --d: 0;
+            --s: 1;
+            --x: calc(var(--i) * 20px);
+            --y: 0px;
+            --r: calc(var(--i) * 6deg);
+
+            position: absolute;
+            inset: 0;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 40px;
-            padding: 60px;
-            background: linear-gradient(135deg, #1f1b3a 0%, #2d2a5a 50%, #3d2a5a 100%);
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #111;
+            border: 1px solid rgba(255, 255, 255, .08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, .5);
+            cursor: pointer;
+            transform-origin: center bottom;
+            transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(var(--s));
+            z-index: calc(5 - var(--d));
+            transition: transform .6s cubic-bezier(.23, 1, .32, 1), box-shadow .4s, border-color .4s;
         }
 
-        .hero-content {
-            flex: 1;
-            max-width: 560px;
+        .deck-card:nth-child(1) {
+            --i: -2;
+            --d: 2;
         }
 
-        .hero h1 {
-            font-size: 3rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-            line-height: 1.2;
-            color: white;
+        .deck-card:nth-child(2) {
+            --i: -1;
+            --d: 1;
         }
 
-        .hero h1 span {
-            color: #e85d4c;
+        .deck-card:nth-child(3) {
+            --i: 0;
+            --d: 0;
         }
 
-        .hero-role {
-            color: #a0a0b0;
-            font-size: 1.15rem;
-            margin-bottom: 18px;
+        .deck-card:nth-child(4) {
+            --i: 1;
+            --d: 1;
         }
 
-        .hero p {
-            color: #c8c8d8;
-            font-size: 1.05rem;
-            line-height: 1.7;
-            margin-bottom: 32px;
+        .deck-card:nth-child(5) {
+            --i: 2;
+            --d: 2;
         }
 
-        .btn-primary-custom {
-            display: inline-flex;
+        /* Fanned state (click, or hover on mouse devices) */
+        .deck.fanned .deck-card {
+            --x: calc(var(--i) * var(--gap));
+            --y: calc(var(--d) * 10px);
+            --r: calc(var(--i) * 9deg);
+        }
+
+        @media (hover: hover) {
+            .deck:hover .deck-card {
+                --x: calc(var(--i) * var(--gap));
+                --y: calc(var(--d) * 10px);
+                --r: calc(var(--i) * 9deg);
+            }
+        }
+
+        /* Selected card comes to the front */
+        .deck-card.selected {
+            --s: 1.07;
+            z-index: 20;
+            border-color: var(--accent);
+            box-shadow: 0 35px 70px (232, 93, 76, .3);
+        }
+
+        .deck-card:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .deck-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: .4;
+            transition: opacity .4s;
+        }
+
+        .deck-card.selected img {
+            opacity: .6;
+        }
+
+        .deck-card .content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .deck-card h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .deck-card p {
+            font-size: .95rem;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        .hint {
+            margin-top: 50px;
+            display: flex;
             align-items: center;
             gap: 8px;
-            padding: 12px 28px;
-            background: #e85d4c;
-            color: white;
-            border: none;
-            border-radius: 50px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.25s ease;
+            color: rgba(255, 255, 255, .5);
+            font-size: .95rem;
+            text-align: center;
         }
 
-        .btn-primary-custom:hover {
-            background: #d14a3a;
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(232, 93, 76, 0.4);
-        }
-
-        .hero-image {
-            flex-shrink: 0;
-        }
-
-        .hero-image img {
-            width: 320px;
-            height: 320px;
-            border-radius: 20px;
-            object-fit: cover;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-            background: #2d2a5a;
-        }
-
-        /* ========== ABOUT ========== */
+        /* ========== 5. ABOUT ========== */
         .about-section {
-            background: var(--white);
+            background: #f8f8f8;
             color: #1a1a2e;
-            padding: 80px 60px;
+            padding: 80px 20px;
         }
 
         .about-container {
             max-width: 1100px;
             margin: 0 auto;
-            background: #f8f9fe;
-            border-radius: 20px;
-            padding: 50px;
+            padding: 50px 40px;
             display: flex;
             gap: 50px;
-            align-items: flex-start;
-            box-shadow: var(--shadow);
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, .08);
         }
 
-        .about-left {
+        .about-text {
             flex: 2;
+            min-width: 0;
         }
 
-        .about-left .label {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 600;
-            opacity: 0.7;
+        .about-label {
             margin-bottom: 12px;
+            font-size: .85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: .7;
         }
 
-        .about-left h2 {
+        .about-text h2 {
             font-size: 2rem;
             font-weight: 700;
             margin-bottom: 20px;
         }
 
-        .about-left h2 span {
-            color: #e85d4c;
+        .about-text h2 span {
+            color: var(--accent);
         }
 
-        .about-left p {
+        .about-text p {
             font-size: 1.05rem;
             line-height: 1.7;
-            opacity: 0.85;
-            margin-bottom: 40px;
+            opacity: .85;
         }
 
         .quick-facts {
-            background: white;
-            border-radius: 16px;
+            flex: 0 0 320px;
+            min-width: 0;
             padding: 30px;
-            width: 320px;
-            flex-shrink: 0;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            background: #f8f8f8;
+            border-radius: 16px;
         }
 
         .quick-facts h3 {
-            font-size: 1.15rem;
+            font-size: 1.2rem;
             margin-bottom: 20px;
-            color: #1a1a2e;
         }
 
         .fact-row {
             display: flex;
             justify-content: space-between;
+            gap: 16px;
             padding: 12px 0;
-            border-bottom: 1px solid #eeeeee;
-            font-size: 0.95rem;
+            border-bottom: 1px solid #eee;
+            font-size: .95rem;
         }
 
         .fact-row:last-child {
-            border-bottom: none;
+            border-bottom: 0;
         }
 
-        .fact-row .label {
+        .fact-name {
             color: #666;
         }
 
-        .fact-row .value {
+        .fact-value {
             font-weight: 600;
-            color: #1a1a2e;
+            text-align: right;
+            overflow-wrap: anywhere;
+            text-decoration: none;
         }
 
-        /* ========== CONTACT / SOCIAL MEDIA CARD ========== */
+        /* ========== 6. CONTACT ========== */
         .contact-section {
-            background: linear-gradient(135deg, #141e30, #243b55);
-            padding: 80px 20px;
             display: flex;
             justify-content: center;
-            align-items: center;
-            min-height: 80vh;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
         }
 
         .profile-card {
             width: 100%;
-            max-width: 90%;
-            background: white;
-            border-radius: 25px;
+            max-width: 340px;
             padding: 35px 25px;
+            background: #fff;
+            border-radius: 25px;
             text-align: center;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
-            transition: 0.3s;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, .3);
         }
 
-        .profile-card:hover {
-            transform: translateY(-8px);
-        }
-
-        .profile-img {
+        .profile-card img {
             width: 120px;
             height: 120px;
-            border-radius: 50%;
+            margin: 0 auto 15px;
             object-fit: cover;
-            border: 5px solid #e8e8e8;
-            margin-bottom: 15px;
+            border-radius: 50%;
+            border: 5px solid var(--accent);
         }
 
         .profile-card h2 {
-            font-size: 25px;
-            font-weight: bold;
+            font-size: 1.5rem;
             color: #222;
+            margin-bottom: 8px;
         }
 
         .profile-card p {
@@ -324,55 +419,45 @@
             margin-bottom: 25px;
         }
 
+        .social-btns {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
         .social-btn {
+            width: 48px;
+            height: 48px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            width: 100%;
-            padding: 13px;
-            margin: 12px 0;
             border-radius: 12px;
-            color: white;
+            color: #fff;
+            font-size: 1.2rem;
             text-decoration: none;
-            font-size: 17px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .social-btn i {
-            font-size: 22px;
+            transition: transform .25s;
         }
 
         .social-btn:hover {
-            transform: scale(1.04);
-            color: white;
-            opacity: 0.9;
+            transform: scale(1.1);
         }
 
         .facebook {
-            background: #1877F2;
+            background: #1877f2;
         }
 
         .instagram {
-            background: #E1306C;
+            background: #e1306c;
         }
 
         .tiktok {
-            background: #111111;
+            background: #111;
         }
 
-        .card-footer {
-            margin-top: 20px;
-            font-size: 13px;
-            color: #999;
-        }
-
-        /* ========== FOOTER ========== */
+        /* ========== 7. FOOTER ========== */
         footer {
-            background: rgb(8, 8, 8);
-            color: white;
-            padding: 50px 60px;
+            padding: 50px 20px 30px;
+            background: #0a0a12;
         }
 
         .footer-content {
@@ -380,7 +465,6 @@
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
             gap: 40px;
         }
 
@@ -390,34 +474,30 @@
         }
 
         .footer-brand p {
-            font-size: 0.9rem;
-            opacity: 0.7;
             max-width: 280px;
+            font-size: .95rem;
+            opacity: .75;
         }
 
         .footer-links h4,
         .footer-social h4 {
-            font-size: 1rem;
+            font-size: 1.1rem;
             margin-bottom: 16px;
         }
 
         .footer-links ul {
             list-style: none;
-            padding: 0;
         }
 
         .footer-links a {
-            color: white;
-            text-decoration: none;
-            opacity: 0.8;
             display: block;
             margin-bottom: 8px;
-            transition: opacity 0.2s;
+            text-decoration: none;
+            opacity: .8;
         }
 
         .footer-links a:hover {
             opacity: 1;
-            text-decoration: underline;
         }
 
         .social-icons {
@@ -428,219 +508,351 @@
         .social-icons a {
             width: 42px;
             height: 42px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
-            font-size: 1.15rem;
-            transition: all 0.25s ease;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .1);
             text-decoration: none;
+            transition: background .25s, transform .25s;
         }
 
         .social-icons a:hover {
-            background: #e85d4c;
+            background: var(--accent);
             transform: translateY(-3px);
         }
+        /* Hero profile photo */
+.hero-photo {
+    width: 200px;
+    aspect-ratio: 1;
+    margin: 0 auto 24px;
+    padding: 5px;                 /* thickness of the gradient ring */
+    border-radius: 20%;
+    background: linear-gradient(135deg, #e85d4c, #2d2a5a);
+    box-shadow: 0 12px 35px rgba(232, 93, 76, .35);
+}
 
-        /* ========== RESPONSIVE ========== */
+.hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center ;  
+    border-radius: 20%;
+    border: 4px solid var(--bg);  /* gap between photo and ring */
+}
+
+        /* ========== 8. RESPONSIVE ========== */
+
+        /* Tablet */
         @media (max-width: 992px) {
-            .hero {
-                flex-direction: column;
-                text-align: center;
-                padding: 80px 40px;
-                gap: 40px;
+            .deck-container {
+                height: 420px;
             }
 
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero-image img {
-                width: 260px;
-                height: 260px;
+            .deck {
+                --card-w: 240px;
+                --card-h: 340px;
+                --gap: 90px;
             }
 
             .about-container {
-                flex-direction: column;
                 padding: 40px 30px;
+                gap: 30px;
             }
 
             .quick-facts {
-                width: 100%;
+                flex-basis: 280px;
             }
         }
 
+        /* Phone & small tablet: sidebar becomes a sticky top bar */
         @media (max-width: 768px) {
             .sidebar {
+                position: sticky;
+                top: 0;
                 width: 100%;
-                height: auto;
-                position: relative;
-                padding: 20px;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 10px 16px;
+                box-shadow: 0 4px 16px rgba(0, 0, 0, .35);
+            }
+
+            .profile-header {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin: 0;
+                text-align: left;
+            }
+
+            .avatar {
+                width: 42px;
+                height: 42px;
+                margin: 0;
+                border-width: 2px;
+            }
+
+            .profile-header h2 {
+                font-size: 1rem;
+                margin: 0;
+            }
+
+            .profile-header p {
+                font-size: .75rem;
             }
 
             .nav-menu {
                 flex-direction: row;
-                flex-wrap: wrap;
-                gap: 6px;
+                gap: 4px;
+                padding: 0;
             }
 
             .nav-item {
-                padding: 8px 12px;
-                font-size: 0.85rem;
+                padding: 10px 12px;
+                font-size: .9rem;
             }
 
-            .main-content {
+            .page {
                 margin-left: 0;
             }
 
             .hero {
-                padding: 40px 20px;
+                min-height: auto;
+                padding: 50px 16px 60px;
             }
 
-            .hero h1 {
-                font-size: 2rem;
+            .section-title {
+                margin-bottom: 30px;
+            }
+
+            .section-title p {
+                font-size: 1rem;
+            }
+
+            .deck-container {
+                height: 360px;
+            }
+
+            .deck {
+                --card-w: 190px;
+                --card-h: 280px;
+                --gap: 62px;
+            }
+
+            .deck-card h3 {
+                font-size: 1.2rem;
+            }
+
+            .deck-card p {
+                font-size: .8rem;
+            }
+
+            .hint {
+                margin-top: 30px;
+                font-size: .85rem;
             }
 
             .about-section {
-                padding: 40px 20px;
+                padding: 50px 16px;
+            }
+
+            .about-container {
+                flex-direction: column;
+                padding: 28px 22px;
+            }
+
+            .about-text h2 {
+                font-size: 1.6rem;
+            }
+
+            .quick-facts {
+                flex-basis: auto;
+                width: 100%;
+                padding: 22px;
             }
 
             .contact-section {
-                padding: 50px 15px;
-            }
-
-            footer {
-                padding: 40px 20px;
+                padding: 50px 16px;
             }
 
             .footer-content {
                 flex-direction: column;
+                gap: 28px;
             }
         }
 
-        html {
-            scroll-behavior: smooth;
+        /* Very small phones: icons only in the top bar */
+        @media (max-width: 420px) {
+            .nav-item span {
+                display: none;
+            }
+
+            .nav-item {
+                padding: 10px;
+            }
+
+            .profile-header p {
+                display: none;
+            }
+
+            .deck {
+                --card-w: 170px;
+                --card-h: 260px;
+                --gap: 52px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .deck-card {
+                transition: none;
+            }
         }
     </style>
 </head>
+
 <body>
-    <!-- SIDEBAR -->
+
+    <!-- SIDEBAR / TOP BAR -->
     <aside class="sidebar">
         <div class="profile-header">
-            <img src="./hour12.jpg" alt="Sun Hour" class="avatar">
-            <h2>Sun Hour</h2>
-            <p>Junior Developer</p>
+            <img src="../profile/hour12.jpg" alt="Sun Hour" class="avatar">
+            <div>
+                <h2>Sun Hour</h2>
+                <p>Junior Developer</p>
+            </div>
         </div>
-        <nav class="nav-menu">
-            <a href="#home" class="nav-item active">
-                <i class="fa fa-user"></i> Profile
-            </a>
-            <a href="#about" class="nav-item">
-                <i class="fa fa-info-circle"></i> About Me
-            </a>
-            <a href="#contact" class="nav-item">
-                <i class="fa fa-envelope"></i> Contact Me
-            </a>
+
+        <nav class="nav-menu" aria-label="Main navigation">
+            <a href="#home" class="nav-item active"><i class="fa fa-user"></i><span>Profile</span></a>
+            <a href="#about" class="nav-item"><i class="fa fa-info-circle"></i><span>About Me</span></a>
+            <a href="#contact" class="nav-item"><i class="fa fa-envelope"></i><span>Contact Me</span></a>
         </nav>
     </aside>
 
-    <!-- MAIN CONTENT -->
-    <div class="main-content">
-        <!-- HERO -->
-        <section class="hero" id="home">
-            <div class="hero-content">
-                <h1>Hello, I'm <span>Sun Hour</span></h1>
-                <p class="hero-role">Junior Developer</p>
-                <p>
-                    The skill to learn. IT moves fast.
-                    Learn to learn. It isn't knowing every language — it's being comfortable picking up new ones quickly.
-                    Get good at reading documentation, debugging yourself, and using resources. Stack Overflow is a tool,
-                    don't just copy-paste.
-                </p>
-                <a href="#about" class="btn-primary-custom">
-                    About Me <i class="fa fa-chevron-right"></i>
-                </a>
+    <div class="page">
+
+        <!-- HERO: CARD DECK -->
+        <main class="hero" id="home">
+            <div class="section-title">
+                <div class="hero-photo">
+                    <img src="../profile/hour15.jpg" alt="Sun Hour">
+                </div>
+                <h1>Sun Hour</h1>
+                <p>Junior Developer • Click the cards</p>
             </div>
-            <div class="hero-image">
-                <img src="./hour15.jpg" alt="Sun Hour">
+
+            <div class="deck-container">
+                <div class="deck" id="deck">
+                    <div class="deck-card" tabindex="0" role="button">
+                        <img src="https://i.pinimg.com/736x/17/00/7e/17007ed97ba8ac7070547322dcfb6b7b.jpg" alt=""
+                            loading="lazy">
+                        <div class="content">
+                            <h3>About Me</h3>
+                            <p>Passionate about coding &amp; learning new tech</p>
+                        </div>
+                    </div>
+
+                    <div class="deck-card" tabindex="0" role="button">
+                        <img src="https://i.pinimg.com/736x/17/00/7e/17007ed97ba8ac7070547322dcfb6b7b.jpg" alt=""
+                            loading="lazy">
+                        <div class="content">
+                            <h3>Skills</h3>
+                            <p>HTML • CSS • JavaScript • Bootstrap</p>
+                        </div>
+                    </div>
+
+                    <div class="deck-card selected" tabindex="0" role="button">
+                        <img src="https://i.pinimg.com/736x/17/00/7e/17007ed97ba8ac7070547322dcfb6b7b.jpg" alt=""
+                            loading="lazy">
+                        <div class="content">
+                            <h3>Sun Hour</h3>
+                            <p>Junior Developer</p>
+                        </div>
+                    </div>
+
+                    <div class="deck-card" tabindex="0" role="button">
+                        <img src="https://i.pinimg.com/736x/17/00/7e/17007ed97ba8ac7070547322dcfb6b7b.jpg" alt=""
+                            loading="lazy">
+                        <div class="content">
+                            <h3>Projects</h3>
+                            <p>Building real websites &amp; apps</p>
+                        </div>
+                    </div>
+
+                    <div class="deck-card" tabindex="0" role="button">
+                        <img src="https://i.pinimg.com/736x/17/00/7e/17007ed97ba8ac7070547322dcfb6b7b.jpg" alt=""
+                            loading="lazy">
+                        <div class="content">
+                            <h3>Contact</h3>
+                            <p>Let's work together!</p>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </section>
+
+            <div class="hint">
+                <i class="fa fa-hand-pointer"></i>
+                Tap or hover the cards to fan them out
+            </div>
+        </main>
 
         <!-- ABOUT -->
         <section class="about-section" id="about">
             <div class="about-container">
-                <div class="about-left">
-                    <div class="label">About Me</div>
-                    <h2>Building things for the <span>Junior Developer</span> space</h2>
+                <div class="about-text">
+                    <div class="about-label">About Me</div>
+                    <h2>Hello, My name is <span>Sun Hour</span></h2>
                     <p>
-                        Hello, my name is Sun Hour.
-                        I'm studying Management Information Technology.
-                        Currently in my first year, and passionate about frontend and backend development.
+                        I'm studying Management Information Technology and I'm passionate about
+                        frontend and backend development. IT moves fast, so the most important
+                        skill is learning how to learn.
                     </p>
                 </div>
+
                 <div class="quick-facts">
                     <h3>Quick Facts</h3>
                     <div class="fact-row">
-                        <span class="label">Name</span>
-                        <span class="value">Sun Hour</span>
+                        <span class="fact-name">Name</span>
+                        <span class="fact-value">Sun Hour</span>
                     </div>
                     <div class="fact-row">
-                        <span class="label">Role</span>
-                        <span class="value">Junior Developer</span>
+                        <span class="fact-name">Role</span>
+                        <span class="fact-value">Junior Developer</span>
                     </div>
                     <div class="fact-row">
-                        <span class="label">Phone</span>
-                        <span class="value">+855 68 268 246</span>
+                        <span class="fact-name">Phone</span>
+                        <a class="fact-value" href="tel:+85588258246">+855 88 258 246</a>
                     </div>
                     <div class="fact-row">
-                        <span class="label">Email</span>
-                        <span class="value">Chhoeunhourhour@gmail.com</span>
+                        <span class="fact-name">Email</span>
+                        <a class="fact-value" href="mailto:chhoeunhour@gmail.com">chhoeunhour@gmail.com</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- CONTACT ME = SOCIAL MEDIA CARD -->
+        <!-- CONTACT -->
         <section class="contact-section" id="contact">
             <div class="profile-card">
-                <!-- Profile Image -->
-                <img src="./hour12.jpg" alt="Sun Hour" class="profile-img">
-
-                <!-- Profile Information -->
+                <img src="../profile/hour12.jpg" alt="Sun Hour">
                 <h2>Sun Hour</h2>
                 <p>Welcome to my social media</p>
 
-                <!-- Facebook -->
-                <a href="https://www.facebook.com/share/1E3EUFgya1/?mibextid=wwXIfr"
-                   rel="noopener noreferrer"
-                   class="social-btn facebook"
-                   target="_blank">
-                    <i class="fab fa-facebook"></i>
-                    Facebook
-                </a>
-
-                <!-- Instagram -->
-                <a href="https://www.instagram.com/benzersam?vrfl=MXFqYW1rejgxZ3Nicg%3D%3D&utm_source=qr"
-                   rel="noopener noreferrer"
-                   class="social-btn instagram"
-                   target="_blank">
-                    <i class="fab fa-instagram"></i>
-                    Instagram
-                </a>
-
-                <!-- TikTok -->
-                <a href="https://www.tiktok.com/@benzerhour?_r=1&_t=ZS-9AocSKZY59p"
-                   rel="noopener noreferrer"
-                   class="social-btn tiktok"
-                   target="_blank">
-                    <i class="fab fa-tiktok"></i>
-                    TikTok
-                </a>
-
-                <div class="card-footer">
-                    © 2026 My Social Profile
+                <div class="social-btns">
+                    <a href="https://www.facebook.com/share/1E3EUFgya1/?mibextid=wwXIfr" target="_blank"
+                        rel="noopener noreferrer" class="social-btn facebook" aria-label="Facebook"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/benzersam?vrfl=MXFqYW1rejgxZ3Nicg%3D%3D&utm_source=qr"
+                        target="_blank" rel="noopener noreferrer" class="social-btn instagram" aria-label="Instagram"><i
+                            class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@benzerhour?_r=1&_t=ZS-9AocSKZY59p" target="_blank"
+                        rel="noopener noreferrer" class="social-btn tiktok" aria-label="TikTok"><i
+                            class="fab fa-tiktok"></i></a>
                 </div>
             </div>
         </section>
@@ -650,40 +862,78 @@
             <div class="footer-content">
                 <div class="footer-brand">
                     <h3>Sun Hour</h3>
-                    <p>Junior Developer studying Information Technology</p>
+                    <p>Junior Developer • Building the future one line of code at a time.</p>
                 </div>
+
                 <div class="footer-links">
                     <h4>Links</h4>
                     <ul>
                         <li><a href="#home">Home</a></li>
                         <li><a href="#about">About Me</a></li>
-                        <li><a href="#contact">Contact Me</a></li>
+                        <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
+
                 <div class="footer-social">
-                    <h4>Follow Me</h4>
+                    <h4>Social</h4>
                     <div class="social-icons">
-                        <a href="https://www.facebook.com/share/1E3EUFgya1/?mibextid=wwXIfr" target="_blank" title="Facebook">
-                            <i class="fab fa-facebook-f"></i>
-                        </a>
-                        <a href="https://www.instagram.com/benzersam?vrfl=MXFqYW1rejgxZ3Nicg%3D%3D&utm_source=qr" target="_blank" title="Instagram">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a href="https://www.tiktok.com/@benzerhour?_r=1&_t=ZS-9AocSKZY59p" target="_blank" title="TikTok">
-                            <i class="fab fa-tiktok"></i>
-                        </a>
+                        <a href="https://www.facebook.com/share/1E3EUFgya1/?mibextid=wwXIfr" target="_blank"
+                            rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/benzersam?vrfl=MXFqYW1rejgxZ3Nicg%3D%3D&utm_source=qr"
+                            target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@benzerhour?_r=1&_t=ZS-9AocSKZY5" target="_blank"
+                            rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
                     </div>
                 </div>
             </div>
         </footer>
+
     </div>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        window.onload = function () {
-            console.log("Social Media Profile Card Loaded!");
-        };
+        (() => {
+            const deck = document.getElementById('deck');
+            const cards = deck.querySelectorAll('.deck-card');
+
+            // Click / tap / Enter / Space: select the card and fan the deck out
+            const selectCard = (card) => {
+                cards.forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                deck.classList.add('fanned');
+            };
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => selectCard(card));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        selectCard(card);
+                    }
+                });
+            });
+
+            // Tap outside the deck to collapse it again
+            document.addEventListener('click', (e) => {
+                if (!deck.contains(e.target)) deck.classList.remove('fanned');
+            });
+
+            // Highlight the nav item of the section currently in view
+            const navItems = document.querySelectorAll('.nav-item');
+            const sections = document.querySelectorAll('main[id], section[id]');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    navItems.forEach(item => {
+                        item.classList.toggle('active', item.getAttribute('href') === '#' + entry.target.id);
+                    });
+                });
+            }, { rootMargin: '-45% 0px -50% 0px' });
+
+            sections.forEach(s => observer.observe(s));
+        })();
     </script>
 </body>
+
 </html>
